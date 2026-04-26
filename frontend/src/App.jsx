@@ -5,6 +5,8 @@ import Results from "./pages/Results";
 import CandidateDetail from "./pages/CandidateDetail";
 import Architecture from "./pages/Architecture";
 
+export const API_BASE = import.meta.env.VITE_API_URL || "";
+
 export default function App() {
   return (
     <BrowserRouter>

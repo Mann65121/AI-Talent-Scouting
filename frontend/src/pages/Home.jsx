@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import JDInput from "../components/JDInput";
 import StepProgress from "../components/StepProgress";
 
+const API_BASE = import.meta.env.VITE_API_URL || "";
+
 const sampleJD = `We are hiring a Senior Backend Engineer to join our growing FinTech team in Bangalore.
 Role: Senior Backend Engineer
 Experience Required: 5-8 years
@@ -109,7 +111,7 @@ export default function Home() {
     setLoading(true);
     setActiveStep(0);
     try {
-      const response = await fetch("/api/pipeline/run", {
+      const response = await fetch(`${API_BASE}/api/pipeline/run`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ jd_text: jd })
