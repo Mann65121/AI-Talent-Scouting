@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: talent-radar
+    env: node
+    plan: free
+    buildCommand: npm run deploy:build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
