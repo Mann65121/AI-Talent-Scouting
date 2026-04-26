@@ -2,7 +2,6 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
-const path = require("path");
 const jdRoutes = require("./routes/jd");
 const candidateRoutes = require("./routes/candidates");
 const outreachRoutes = require("./routes/outreach");
@@ -14,10 +13,8 @@ const { computeFinalRanking } = require("./services/scorer");
 
 const app = express();
 const PORT = process.env.PORT || 3001;
-const isProduction = process.env.NODE_ENV === "production";
-const allowedOrigin = process.env.CORS_ORIGIN;
 
-app.use(cors({ origin: allowedOrigin || true }));
+app.use(cors({ origin: "*" }));
 app.use(express.json({ limit: "1mb" }));
 
 app.get("/api/health", (req, res) => {
@@ -59,15 +56,6 @@ app.post("/api/pipeline/run", async (req, res, next) => {
     next(error);
   }
 });
-
-if (isProduction) {
-  const frontendDist = path.join(__dirname, "..", "frontend", "dist");
-  app.use(express.static(frontendDist));
-  app.get("*", (req, res, next) => {
-    if (req.path.startsWith("/api")) return next();
-    res.sendFile(path.join(frontendDist, "index.html"));
-  });
-}
 
 app.use((req, res) => {
   res.status(404).json({ error: "Route not found" });
